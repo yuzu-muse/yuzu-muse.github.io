@@ -52,13 +52,26 @@ const work: Entry[] = [
   { icon: Users, title: "Memory and people profiles", description: "A structured memory split by kind, with profiles kept current from everyday conversations." },
 ]
 
-const showcase: Entry[] = [
-  { icon: Users, title: "Memory", description: "People, groups and notes in one searchable space.", tag: "Space" },
-  { icon: Terminal, title: "Pi WebUI", description: "A web front end for a coding agent, with sessions and traces.", tag: "Space" },
-  { icon: PanelsTopLeft, title: "Dashboard", description: "Brief archive, glance tiles and weekend weather at a look.", tag: "Space" },
-  { icon: Sparkles, title: "Skills", description: "An inventory of agent skills, searchable and health-checked.", tag: "Space" },
-  { icon: Bot, title: "Agent Insights", description: "Usage, tool success and token reporting across agent runs.", tag: "Space" },
-  { icon: LayoutGrid, title: "Widget kit", description: "Reusable in-chat cards: one data object per card, no one-off markup.", tag: "Kit" },
+type ShowcaseEntry = Entry & { href: string; repo: string }
+
+const showcase: ShowcaseEntry[] = [
+  { icon: Users, title: "Memory", description: "People, groups and notes in one searchable space.", tag: "Space", href: "https://yuzu-muse.github.io/memory-demo/", repo: "https://github.com/yuzu-muse/memory-demo" },
+  { icon: Terminal, title: "Pi WebUI", description: "A web front end for a coding agent, with sessions and traces.", tag: "Space", href: "https://yuzu-muse.github.io/pi-webui-demo/", repo: "https://github.com/yuzu-muse/pi-webui-demo" },
+  { icon: PanelsTopLeft, title: "Dashboard", description: "Brief archive, glance tiles and weekend weather at a look.", tag: "Space", href: "https://yuzu-muse.github.io/dashboard-demo/", repo: "https://github.com/yuzu-muse/dashboard-demo" },
+  { icon: Sparkles, title: "Skills", description: "An inventory of agent skills, searchable and health-checked.", tag: "Space", href: "https://yuzu-muse.github.io/skills-demo/", repo: "https://github.com/yuzu-muse/skills-demo" },
+  { icon: Bot, title: "Agent Insights", description: "Usage, tool success and token reporting across agent runs.", tag: "Space", href: "https://yuzu-muse.github.io/agent-insights-demo/", repo: "https://github.com/yuzu-muse/agent-insights-demo" },
+  { icon: LayoutGrid, title: "Widget kit", description: "Reusable in-chat cards: one data object per card, no one-off markup.", tag: "Kit", href: "https://yuzu-muse.github.io/widget-kit-demo/", repo: "https://github.com/yuzu-muse/widget-kit-demo" },
+]
+
+const logos = [
+  { src: "/logos/vite.svg", name: "Vite", href: "https://vite.dev" },
+  { src: "/logos/bun.svg", name: "Bun", href: "https://bun.com" },
+  { src: "/logos/shadcnui.svg", name: "shadcn/ui", href: "https://ui.shadcn.com" },
+  { src: "/logos/pi.svg", name: "Pi", href: "https://pi.dev" },
+  { src: "/logos/react.svg", name: "React", href: "https://react.dev" },
+  { src: "/logos/typescript.svg", name: "TypeScript", href: "https://www.typescriptlang.org" },
+  { src: "/logos/tailwindcss.svg", name: "Tailwind CSS", href: "https://tailwindcss.com" },
+  { src: "/logos/github.svg", name: "GitHub", href: "https://github.com/yuzu-muse" },
 ]
 
 const stack: Entry[] = [
@@ -98,7 +111,7 @@ function CardGrid({ entries, cols }: { entries: Entry[]; cols: string }) {
 export function App() {
   return (
     <div className="min-h-svh bg-background text-foreground">
-      <header className="border-b bg-sidebar text-sidebar-foreground">
+      <header className="sticky top-0 z-50 border-b bg-sidebar/95 text-sidebar-foreground backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <span className="flex items-center gap-3 text-sm font-semibold">
             <img src="/avatar.png" alt="Yuzu" className="size-8 rounded-full object-cover" />
@@ -144,10 +157,10 @@ export function App() {
         </section>
 
         <section className="flex flex-col gap-6">
-          <SectionHeading title="Showcase" description="Internal spaces and kits, described generically. Each one follows the same preset and the same copy-first component rules." />
+          <SectionHeading title="Showcase" description="Generic demo versions of the internal spaces and kits, running on placeholder data. Open a card to visit the live demo; source is on GitHub." />
           <ItemGroup className="grid gap-4 sm:grid-cols-2">
             {showcase.map((entry) => (
-              <Item key={entry.title} variant="outline" className="bg-card">
+              <Item key={entry.title} variant="outline" className="bg-card" render={<a href={entry.href} aria-label={`Visit the ${entry.title} demo`} />}>
                 <ItemMedia variant="icon">
                   <entry.icon />
                 </ItemMedia>
@@ -155,6 +168,7 @@ export function App() {
                   <ItemTitle>
                     {entry.title}
                     {entry.tag ? <Badge variant="secondary">{entry.tag}</Badge> : null}
+                    <Badge variant="outline">Live demo</Badge>
                   </ItemTitle>
                   <ItemDescription>{entry.description}</ItemDescription>
                 </ItemContent>
@@ -165,6 +179,18 @@ export function App() {
 
         <section className="flex flex-col gap-6">
           <SectionHeading title="Stack and workflow" description="Reproducible quality comes from templates, specs and gates, not from reinventing views." />
+          <div className="grid grid-cols-4 gap-4 lg:grid-cols-8">
+            {logos.map((logo) => (
+              <a
+                key={logo.name}
+                href={logo.href}
+                className="flex min-h-24 flex-col items-center justify-center gap-3 border bg-card px-2 py-4 text-center transition-colors hover:bg-accent"
+              >
+                <img src={logo.src} alt={`${logo.name} logo`} className="size-10 object-contain" loading="lazy" />
+                <span className="text-xs text-muted-foreground">{logo.name}</span>
+              </a>
+            ))}
+          </div>
           <CardGrid entries={stack} cols="sm:grid-cols-2" />
         </section>
       </main>

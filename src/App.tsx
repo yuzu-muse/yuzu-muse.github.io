@@ -32,16 +32,16 @@ import {
   Users,
   Zap,
   type LucideIcon,
-} from "lucide-react"
+} from "lucide-react";
 
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion"
-import { Badge } from "@/components/ui/badge"
-import { buttonVariants } from "@/components/ui/button"
+} from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -49,7 +49,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   Item,
   ItemContent,
@@ -57,16 +57,16 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/item"
-import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
+} from "@/components/ui/item";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 type Entry = {
-  icon: LucideIcon
-  title: string
-  description: string
-  tag?: string
-}
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  tag?: string;
+};
 
 const navLinks = [
   { label: "Work", href: "#work" },
@@ -75,7 +75,7 @@ const navLinks = [
   { label: "Spaces", href: "#spaces" },
   { label: "Design", href: "#design" },
   { label: "FAQ", href: "#faq" },
-]
+];
 
 const stats = [
   { value: "5", label: "internal spaces" },
@@ -83,7 +83,7 @@ const stats = [
   { value: "86", label: "skills inventoried" },
   { value: "06:30", label: "morning brief, every day" },
   { value: "04:00", label: "nightly reconciliation" },
-]
+];
 
 const work: Entry[] = [
   {
@@ -122,14 +122,14 @@ const work: Entry[] = [
     description:
       "A structured memory split by kind, with profiles kept current from everyday conversations.",
   },
-]
+];
 
 type DayEntry = {
-  time: string
-  icon: LucideIcon
-  title: string
-  description: string
-}
+  time: string;
+  icon: LucideIcon;
+  title: string;
+  description: string;
+};
 
 const day: DayEntry[] = [
   {
@@ -174,7 +174,7 @@ const day: DayEntry[] = [
     description:
       "Light periodic checks confirm scheduled work is still running and nothing has stalled silently.",
   },
-]
+];
 
 const tricks: Entry[] = [
   {
@@ -249,9 +249,9 @@ const tricks: Entry[] = [
     description:
       "Agent wakes doing a script's job are hunted down, and the silent replacement is prepared before being asked for. Reporting reads aggregates over raw transcripts instead of replaying full runs.",
   },
-]
+];
 
-type SpaceEntry = Entry & { detail: string; href: string; repo: string }
+type SpaceEntry = Entry & { detail: string; href: string; repo: string };
 
 const spaces: SpaceEntry[] = [
   {
@@ -320,7 +320,7 @@ const spaces: SpaceEntry[] = [
     href: "https://yuzu-muse.github.io/widget-kit-demo/",
     repo: "https://github.com/yuzu-muse/widget-kit-demo",
   },
-]
+];
 
 const design: Entry[] = [
   {
@@ -359,7 +359,7 @@ const design: Entry[] = [
     description:
       "The phone gets its own layout with touch targets of at least 44px; desktop gets its own. Both are checked at 390px and 1440px before shipping.",
   },
-]
+];
 
 const gates = [
   "Preset tokens in theme.css, dark values on :root",
@@ -372,7 +372,7 @@ const gates = [
   "Captures checked at 390px and 1440px",
   "Real interactions driven, not just first render",
   "Widget kit untouched by space preset work",
-]
+];
 
 const principles: { title: string; description: string }[] = [
   {
@@ -405,7 +405,7 @@ const principles: { title: string; description: string }[] = [
     description:
       "Work reports end with what was skipped or not checked, plus the risk when there is one.",
   },
-]
+];
 
 const faqs: { question: string; answer: string }[] = [
   {
@@ -438,7 +438,7 @@ const faqs: { question: string; answer: string }[] = [
     answer:
       "Typecheck and production build, lint, and dependency checks first. Then visual checks at phone and laptop widths, real interactions driven rather than only first render, and a ten-gate cohesion checklist covering tokens, mono loading, surface separation and copy-first composition before anything ships.",
   },
-]
+];
 
 const logos = [
   { src: "/logos/vite.svg", name: "Vite", href: "https://vite.dev" },
@@ -465,14 +465,14 @@ const logos = [
     name: "GitHub",
     href: "https://github.com/yuzu-muse",
   },
-]
+];
 
 function SectionHeading({
   title,
   description,
 }: {
-  title: string
-  description: string
+  title: string;
+  description: string;
 }) {
   return (
     <div className="flex flex-col gap-2">
@@ -483,7 +483,7 @@ function SectionHeading({
         {description}
       </p>
     </div>
-  )
+  );
 }
 
 function CardGrid({ entries, cols }: { entries: Entry[]; cols: string }) {
@@ -503,7 +503,7 @@ function CardGrid({ entries, cols }: { entries: Entry[]; cols: string }) {
         </Card>
       ))}
     </div>
-  )
+  );
 }
 
 export function App() {
@@ -538,7 +538,7 @@ export function App() {
               href="https://github.com/yuzu-muse"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "h-11 px-3"
+                "h-11 px-3",
               )}
             >
               <GitBranch />
@@ -548,7 +548,7 @@ export function App() {
               href="https://muse.ai"
               className={cn(
                 buttonVariants({ variant: "ghost", size: "sm" }),
-                "h-11 px-3"
+                "h-11 px-3",
               )}
             >
               Muse
@@ -586,7 +586,7 @@ export function App() {
               href="https://muse.ai"
               className={cn(
                 buttonVariants({ variant: "secondary", size: "lg" }),
-                "h-11 px-5"
+                "h-11 px-5",
               )}
             >
               muse.ai
@@ -703,7 +703,7 @@ export function App() {
                     aria-label={`View the ${entry.title} source on GitHub`}
                     className={cn(
                       buttonVariants({ variant: "ghost", size: "sm" }),
-                      "h-11 px-3"
+                      "h-11 px-3",
                     )}
                   >
                     <GitBranch />
@@ -845,7 +845,7 @@ export function App() {
         </div>
       </footer>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

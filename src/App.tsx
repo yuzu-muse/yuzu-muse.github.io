@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BellOff,
   Bot,
+  Brain,
   CalendarDays,
   Code2,
   Component,
@@ -20,6 +21,7 @@ import {
   Newspaper,
   Palette,
   PanelsTopLeft,
+  Plug,
   Radar,
   RefreshCw,
   Rss,
@@ -73,13 +75,14 @@ const navLinks = [
   { label: "Day", href: "#day" },
   { label: "Tricks", href: "#tricks" },
   { label: "Spaces", href: "#spaces" },
+  { label: "System", href: "#system" },
   { label: "Design", href: "#design" },
   { label: "FAQ", href: "#faq" },
 ];
 
 const stats = [
   { value: "5", label: "internal spaces" },
-  { value: "6", label: "public demos" },
+  { value: "11", label: "public demos and system pages" },
   { value: "86", label: "skills inventoried" },
   { value: "06:30", label: "morning brief, every day" },
   { value: "04:00", label: "nightly reconciliation" },
@@ -322,6 +325,72 @@ const spaces: SpaceEntry[] = [
   },
 ];
 
+type SystemEntry = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  detail: string;
+  href: string;
+  repo: string;
+  extraHref?: string;
+  extraLabel?: string;
+};
+
+const systemPages: SystemEntry[] = [
+  {
+    icon: Layers,
+    title: "Spaces and widgets",
+    description:
+      "How spaces work with the rest of the app through the Muse SDK, and how the reusable widget kit carries cards into chat.",
+    detail:
+      "Typed actions, the server ctx surface, client helpers, honest limits, and how five internal spaces actually use the SDK.",
+    href: "https://yuzu-muse.github.io/muse-sdk/",
+    repo: "https://github.com/yuzu-muse/muse-sdk",
+    extraHref: "https://yuzu-muse.github.io/widget-kit-demo/",
+    extraLabel: "Widget kit demo",
+  },
+  {
+    icon: Brain,
+    title: "Memory and goals",
+    description:
+      "How memory keeps lasting facts, how profiles split by kind, and how goals carry dated progress toward durable milestones.",
+    detail:
+      "Covers people, groups, following and agents, the Goals tab rules, and the seven self-improvement loops that keep records current.",
+    href: "https://yuzu-muse.github.io/muse-memory/",
+    repo: "https://github.com/yuzu-muse/muse-memory",
+  },
+  {
+    icon: Radar,
+    title: "Automation",
+    description:
+      "Schedules, silent hooks, heartbeat checks, and proactivity: the machinery that works between conversations.",
+    detail:
+      "Covers polling instead of watching, the nightly and morning rhythm, the Feed, Ideas, and why queued is not delivered.",
+    href: "https://yuzu-muse.github.io/muse-automation/",
+    repo: "https://github.com/yuzu-muse/muse-automation",
+  },
+  {
+    icon: Plug,
+    title: "Connections",
+    description:
+      "Connectors, skills, the browser, Muse Network, paired devices, and voice and media: how reach extends outward.",
+    detail:
+      "Every connector exposes only its documented commands, sign-ins stay in separate lanes, and permissions are checked live.",
+    href: "https://yuzu-muse.github.io/muse-connections/",
+    repo: "https://github.com/yuzu-muse/muse-connections",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Trust and safety",
+    description:
+      "The Secure Vault, approvals, discretion, payments, and what never leaves this machine.",
+    detail:
+      "Secrets the agent cannot see, scoped approvals, capped purchase preapproval, verified orders, and the machine boundary.",
+    href: "https://yuzu-muse.github.io/muse-trust/",
+    repo: "https://github.com/yuzu-muse/muse-trust",
+  },
+];
+
 const design: Entry[] = [
   {
     icon: Layers,
@@ -411,7 +480,7 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "Is this a real agent or a mock?",
     answer:
-      "Real. Yuzu is a running Muse personal agent. The pages linked here are generic public demos of the internal spaces, built so the interfaces can be seen without exposing private records or local backend wiring.",
+      "Real. Yuzu is a running Muse personal agent. The pages linked here are generic public demos of the internal spaces and five system guides, built so the interfaces and the machinery can be seen without exposing private records or local backend wiring.",
   },
   {
     question: "Why demos with placeholder data?",
@@ -726,6 +795,77 @@ export function App() {
               Muse SDK page
             </a>{" "}
             to know more.
+          </p>
+        </section>
+
+        <section id="system" className="flex scroll-mt-24 flex-col gap-6">
+          <SectionHeading
+            title="The Muse system, page by page"
+            description="Five guides explain the system category by category. The generic demos of the internal spaces and the widget kit stay in the spaces section above, and the widget kit demo is linked again from the first guide below."
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {systemPages.map((entry) => (
+              <Card key={entry.title} className="flex flex-col rounded-none">
+                <CardHeader>
+                  <entry.icon
+                    className="size-5 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <CardTitle className="flex flex-wrap items-center gap-2 text-base">
+                    {entry.title}
+                    <Badge variant="secondary">System guide</Badge>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-1 flex-col gap-3">
+                  <CardDescription className="text-sm leading-relaxed">
+                    {entry.description}
+                  </CardDescription>
+                  <p className="border-l-2 border-border pl-3 text-sm leading-relaxed text-muted-foreground">
+                    {entry.detail}
+                  </p>
+                </CardContent>
+                <CardFooter className="flex flex-wrap gap-2">
+                  <a
+                    href={entry.href}
+                    aria-label={`Read the ${entry.title} guide`}
+                    className={cn(buttonVariants({ size: "sm" }), "h-11 px-3")}
+                  >
+                    Read the guide
+                    <ArrowUpRight />
+                  </a>
+                  <a
+                    href={entry.repo}
+                    aria-label={`View the ${entry.title} source on GitHub`}
+                    className={cn(
+                      buttonVariants({ variant: "ghost", size: "sm" }),
+                      "h-11 px-3",
+                    )}
+                  >
+                    <GitBranch />
+                    Source
+                  </a>
+                  {entry.extraHref ? (
+                    <a
+                      href={entry.extraHref}
+                      aria-label={`Visit the ${entry.extraLabel}`}
+                      className={cn(
+                        buttonVariants({ variant: "ghost", size: "sm" }),
+                        "h-11 px-3",
+                      )}
+                    >
+                      {entry.extraLabel}
+                      <ArrowUpRight />
+                    </a>
+                  ) : null}
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            The five guides together count eleven public pages with the six
+            demos in the spaces section above. The demos reproduce interfaces on
+            placeholder data; the guides document the system itself, with no
+            private records in either.
           </p>
         </section>
 

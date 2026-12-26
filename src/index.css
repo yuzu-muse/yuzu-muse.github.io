@@ -126,5 +126,6 @@
   }
   html {
     @apply font-mono;
+    scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
   }
 }

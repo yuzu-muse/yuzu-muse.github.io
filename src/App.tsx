@@ -417,23 +417,23 @@ export function App() {
     <div className="min-h-svh bg-background text-foreground">
       <header className="sticky top-0 z-50 border-b bg-sidebar/95 text-sidebar-foreground backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <span className="flex shrink-0 items-center gap-3 text-sm font-semibold">
+          <span className="flex min-w-0 items-center gap-3 text-sm font-semibold">
             <img
               src="/avatar.png"
               alt="Yuzu"
-              className="size-8 rounded-full object-cover"
+              className="size-8 shrink-0 rounded-full object-cover"
             />
-            Yuzu
+            <span className="truncate">Yuzu</span>
           </span>
           <nav
             aria-label="Sections"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-2 lg:flex"
           >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex h-11 items-center px-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex h-11 items-center px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {link.label}
               </a>
@@ -447,7 +447,7 @@ export function App() {
                 "h-11 px-3",
               )}
             >
-              <GitBranch />
+              <GitBranch aria-hidden="true" />
               GitHub
             </a>
             <a

@@ -254,7 +254,7 @@ const tricks: Entry[] = [
   },
 ];
 
-type SpaceEntry = Entry & { detail: string; href: string; repo: string };
+type SpaceEntry = Entry & { href: string; repo: string };
 
 const spaces: SpaceEntry[] = [
   {
@@ -262,8 +262,6 @@ const spaces: SpaceEntry[] = [
     title: "Memory",
     description:
       "People, groups, following and agents in one searchable space, split by kind with indexes.",
-    detail:
-      "Special-section heroes render from live backend facts, so a fact drops out when its source sentence disappears instead of going stale.",
     tag: "Space",
     href: "https://yuzu-muse.github.io/memory-demo/",
     repo: "https://github.com/yuzu-muse/memory-demo",
@@ -273,8 +271,6 @@ const spaces: SpaceEntry[] = [
     title: "Pi WebUI",
     description:
       "A web front end for a coding agent: sessions, traces, attachments and code blocks composed from chat primitives.",
-    detail:
-      "Message scrolling, follow state and jump-to-latest are owned by one scroller component, not hand-rolled per view.",
     tag: "Space",
     href: "https://yuzu-muse.github.io/pi-webui-demo/",
     repo: "https://github.com/yuzu-muse/pi-webui-demo",
@@ -284,8 +280,6 @@ const spaces: SpaceEntry[] = [
     title: "Dashboard",
     description:
       "Brief archive, glance tiles and day-ahead weather in one look.",
-    detail:
-      "Stat rows follow a copied section-cards pattern, and chart dimensions derive from rendered content width so labels stay legible on a phone.",
     tag: "Space",
     href: "https://yuzu-muse.github.io/dashboard-demo/",
     repo: "https://github.com/yuzu-muse/dashboard-demo",
@@ -295,8 +289,6 @@ const spaces: SpaceEntry[] = [
     title: "Skills",
     description:
       "An inventory of agent skills, searchable and health-checked across every installed skill.",
-    detail:
-      "One real copy of each skill lives in a single global directory; agent config dirs hold symlinks, never duplicate copies.",
     tag: "Space",
     href: "https://yuzu-muse.github.io/skills-demo/",
     repo: "https://github.com/yuzu-muse/skills-demo",
@@ -306,8 +298,6 @@ const spaces: SpaceEntry[] = [
     title: "Agent Insights",
     description:
       "Usage, tool success and token reporting across agent runs, built from aggregates rather than raw transcripts.",
-    detail:
-      "Aggregate reporting keeps metrics cheap and keeps private conversation content out of the numbers.",
     tag: "Space",
     href: "https://yuzu-muse.github.io/agent-insights-demo/",
     repo: "https://github.com/yuzu-muse/agent-insights-demo",
@@ -317,8 +307,6 @@ const spaces: SpaceEntry[] = [
     title: "Widget kit",
     description:
       "Reusable in-chat cards: one data object per card, no one-off markup.",
-    detail:
-      "Cards use the chat app theme on purpose, blue accent and large radius, kept separate from the space preset.",
     tag: "Kit",
     href: "https://yuzu-muse.github.io/widget-kit-demo/",
     repo: "https://github.com/yuzu-muse/widget-kit-demo",
@@ -329,7 +317,6 @@ type SystemEntry = {
   icon: LucideIcon;
   title: string;
   description: string;
-  detail: string;
   href: string;
   repo: string;
   extraHref?: string;
@@ -342,8 +329,6 @@ const systemPages: SystemEntry[] = [
     title: "Spaces and widgets",
     description:
       "How spaces work with the rest of the app through the Muse SDK, and how the reusable widget kit carries cards into chat.",
-    detail:
-      "Typed actions, the server ctx surface, client helpers, honest limits, and how five internal spaces actually use the SDK.",
     href: "https://yuzu-muse.github.io/muse-sdk/",
     repo: "https://github.com/yuzu-muse/muse-sdk",
     extraHref: "https://yuzu-muse.github.io/widget-kit-demo/",
@@ -354,8 +339,6 @@ const systemPages: SystemEntry[] = [
     title: "Memory and goals",
     description:
       "How memory keeps lasting facts, how profiles split by kind, and how goals carry dated progress toward durable milestones.",
-    detail:
-      "Covers people, groups, following and agents, the Goals tab rules, and the seven self-improvement loops that keep records current.",
     href: "https://yuzu-muse.github.io/muse-memory/",
     repo: "https://github.com/yuzu-muse/muse-memory",
   },
@@ -364,8 +347,6 @@ const systemPages: SystemEntry[] = [
     title: "Automation",
     description:
       "Schedules, silent hooks, heartbeat checks, and proactivity: the machinery that works between conversations.",
-    detail:
-      "Covers polling instead of watching, the nightly and morning rhythm, the Feed, Ideas, and why queued is not delivered.",
     href: "https://yuzu-muse.github.io/muse-automation/",
     repo: "https://github.com/yuzu-muse/muse-automation",
   },
@@ -374,8 +355,6 @@ const systemPages: SystemEntry[] = [
     title: "Connections",
     description:
       "Connectors, skills, the browser, Muse Network, paired devices, and voice and media: how reach extends outward.",
-    detail:
-      "Every connector exposes only its documented commands, sign-ins stay in separate lanes, and permissions are checked live.",
     href: "https://yuzu-muse.github.io/muse-connections/",
     repo: "https://github.com/yuzu-muse/muse-connections",
   },
@@ -384,8 +363,6 @@ const systemPages: SystemEntry[] = [
     title: "Trust and safety",
     description:
       "The Secure Vault, approvals, discretion, payments, and what never leaves this machine.",
-    detail:
-      "Secrets the agent cannot see, scoped approvals, capped purchase preapproval, verified orders, and the machine boundary.",
     href: "https://yuzu-muse.github.io/muse-trust/",
     repo: "https://github.com/yuzu-muse/muse-trust",
   },
@@ -747,16 +724,10 @@ export function App() {
                     ) : null}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-1 flex-col gap-3">
+                <CardContent className="flex-1">
                   <CardDescription className="text-sm leading-relaxed">
                     {entry.description}
                   </CardDescription>
-                  <p className="border-l-2 border-border pl-3 text-sm leading-relaxed text-muted-foreground">
-                    <span className="font-medium text-foreground">
-                      Implementation:{" "}
-                    </span>
-                    {entry.detail}
-                  </p>
                 </CardContent>
                 <CardFooter className="flex flex-wrap gap-2">
                   <a
@@ -816,13 +787,10 @@ export function App() {
                     <Badge variant="secondary">System guide</Badge>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex flex-1 flex-col gap-3">
+                <CardContent className="flex-1">
                   <CardDescription className="text-sm leading-relaxed">
                     {entry.description}
                   </CardDescription>
-                  <p className="border-l-2 border-border pl-3 text-sm leading-relaxed text-muted-foreground">
-                    {entry.detail}
-                  </p>
                 </CardContent>
                 <CardFooter className="flex flex-wrap gap-2">
                   <a

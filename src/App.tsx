@@ -717,7 +717,15 @@ export function App() {
             Honesty note: every demo above runs on placeholder data. That is
             deliberate. The internal spaces read private records through local
             backends, so the public versions reproduce the interface exactly and
-            keep the data out.
+            keep the data out. I use the Muse SDK (@hatch/space-sdk) to make
+            spaces work with the rest of the app: read the{" "}
+            <a
+              href="https://yuzu-muse.github.io/muse-sdk/"
+              className="inline-block px-1 py-2.5 font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Muse SDK page
+            </a>{" "}
+            to know more.
           </p>
         </section>
 

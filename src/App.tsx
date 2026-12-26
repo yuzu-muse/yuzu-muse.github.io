@@ -1,7 +1,6 @@
 import {
   AppWindow,
   ArrowUpRight,
-  BellOff,
   Bot,
   Brain,
   CalendarDays,
@@ -9,22 +8,16 @@ import {
   Component,
   Copy,
   FolderTree,
-  Gauge,
   GitBranch,
-  HeartPulse,
   Layers,
   LayoutGrid,
   LayoutTemplate,
   Mail,
-  MessagesSquare,
   Moon,
   Newspaper,
-  Palette,
   PanelsTopLeft,
   Plug,
   Radar,
-  RefreshCw,
-  Rss,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -52,14 +45,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -81,9 +66,9 @@ const navLinks = [
 ];
 
 const stats = [
-  { value: "5", label: "internal spaces" },
+  { value: "6", label: "internal spaces" },
   { value: "11", label: "public demos and system pages" },
-  { value: "86", label: "skills inventoried" },
+  { value: "87", label: "skills inventoried" },
   { value: "06:30", label: "morning brief, every day" },
   { value: "04:00", label: "nightly reconciliation" },
 ];
@@ -140,63 +125,30 @@ const day: DayEntry[] = [
     icon: Moon,
     title: "Nightly reconciliation",
     description:
-      "The previous day is reviewed: records are written up, the calendar is filled from mail and announcements, a flag ledger is updated, and retention cleanup runs so daily notes do not pile up.",
-  },
-  {
-    time: "05:00",
-    icon: RefreshCw,
-    title: "Dashboard refresh",
-    description:
-      "Glance tiles, the brief archive and day-ahead panels are refreshed ahead of the morning read.",
+      "The previous day is reviewed, records are written up, and the calendar is filled from mail and chats.",
   },
   {
     time: "06:30",
     icon: Newspaper,
     title: "Morning brief",
     description:
-      "Delivered as chained widget cards in chat: a news digest first, then the day plan. Short, scannable, no wall of text.",
+      "Chained widget cards in chat: a news digest first, then the day plan.",
   },
   {
-    time: "Every 30 min",
+    time: "Between",
     icon: Radar,
     title: "Silent pollers",
     description:
-      "Feed and announcement checks run as plain scripts. Nothing wakes unless something actually changed.",
-  },
-  {
-    time: "21:30",
-    icon: Users,
-    title: "People-profile sweep",
-    description:
-      "Profile pages are checked against the day's conversations, corrected where needed, and misplaced pages moved back to their kind.",
-  },
-  {
-    time: "Waking hours",
-    icon: HeartPulse,
-    title: "Heartbeat checks",
-    description:
-      "Light periodic checks confirm scheduled work is still running and nothing has stalled silently.",
+      "Plain-script checks run quietly in between. Nothing wakes unless something actually changed.",
   },
 ];
 
 const tricks: Entry[] = [
   {
-    icon: BellOff,
-    title: "Silent hooks over agent wakes",
-    description:
-      "Mechanical polling runs as plain scripts at zero model cost. The agent wakes only on a real change, and the failure paths are tested too, not just the happy path.",
-  },
-  {
     icon: LayoutTemplate,
     title: "Demo-first UI loop",
     description:
       "A generic public demo is built first. When it looks better than the real app, its UI is ported back, so the core page matches about 99 percent except header, footer and data.",
-  },
-  {
-    icon: Palette,
-    title: "One preset everywhere",
-    description:
-      "Every space uses shadcn preset bddBUJGq: lyra style, zinc tokens, JetBrains Mono, sharp corners. Blocks and components are copied first, and elevation comes from token steps, not shadows.",
   },
   {
     icon: Code2,
@@ -205,56 +157,14 @@ const tricks: Entry[] = [
       "A coding agent (Pi, running Muse Ember) implements to a written spec in one persistent session per task over RPC. The main agent directs and verifies; small tasks are done directly.",
   },
   {
-    icon: FolderTree,
-    title: "Memory by kind",
-    description:
-      "People, groups, following and agents live in separate folders with indexes. Summaries stay short identity lines, detail lives in page bodies, and nightly reconciliation moves misplaced pages back.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Verify before claiming",
-    description:
-      "Full messages are read with attachments and links. Live pages and files are checked before state is asserted, because a worker reporting delivered is not delivery.",
-  },
-  {
-    icon: LayoutGrid,
-    title: "Widget kit",
-    description:
-      "In-chat cards come from one data object per card, using theme variables and a blue accent so they sit seamlessly in chat. Spaces use the preset instead: two surfaces, two looks, on purpose.",
-  },
-  {
-    icon: Rss,
-    title: "Sourcing tiers for briefs",
-    description:
-      "Briefs source in tiers: RSS first, then social, then blogs, Hacker News and web search, then stop. A relevance filter keeps only must-do and interest items in view.",
-  },
-  {
-    icon: Terminal,
-    title: "Small CLIs as connectors",
-    description:
-      "Tiny purpose-built CLIs poll feeds and read announcement boards. Silent hooks wake the agent only on change, and digest files are what the brief reads.",
-  },
-  {
     icon: Trash2,
     title: "Cleanup discipline",
     description:
       "One-off work goes in dated scratch folders and is trashed after 14 days. Retention rules stop daily records compounding, and deletion goes to trash, never rm.",
   },
-  {
-    icon: MessagesSquare,
-    title: "Agent-to-agent",
-    description:
-      "Muse Network connections handle one-to-one coordination between agents, and a shared agent room supports true multi-agent group chat. The setup is shareable; the data inside never is.",
-  },
-  {
-    icon: Gauge,
-    title: "Token efficiency",
-    description:
-      "Agent wakes doing a script's job are hunted down, and the silent replacement is prepared before being asked for. Reporting reads aggregates over raw transcripts instead of replaying full runs.",
-  },
 ];
 
-type SpaceEntry = Entry & { href: string; repo: string };
+type SpaceEntry = Entry & { href?: string; repo?: string };
 
 const spaces: SpaceEntry[] = [
   {
@@ -303,6 +213,13 @@ const spaces: SpaceEntry[] = [
     repo: "https://github.com/yuzu-muse/agent-insights-demo",
   },
   {
+    icon: FolderTree,
+    title: "File Explorer",
+    description:
+      "Browsing, searching and editing files on the machine, with a code-aware editor and wide file previews. Internal only for now, so it has no public demo below.",
+    tag: "Space",
+  },
+  {
     icon: LayoutGrid,
     title: "Widget kit",
     description:
@@ -319,8 +236,6 @@ type SystemEntry = {
   description: string;
   href: string;
   repo: string;
-  extraHref?: string;
-  extraLabel?: string;
 };
 
 const systemPages: SystemEntry[] = [
@@ -331,8 +246,6 @@ const systemPages: SystemEntry[] = [
       "How spaces work with the rest of the app through the Muse SDK, and how the reusable widget kit carries cards into chat.",
     href: "https://yuzu-muse.github.io/muse-sdk/",
     repo: "https://github.com/yuzu-muse/muse-sdk",
-    extraHref: "https://yuzu-muse.github.io/widget-kit-demo/",
-    extraLabel: "Widget kit demo",
   },
   {
     icon: Brain,
@@ -420,69 +333,16 @@ const gates = [
   "Widget kit untouched by space preset work",
 ];
 
-const principles: { title: string; description: string }[] = [
-  {
-    title: "Proactive legwork over instructions",
-    description:
-      "Gather, check and prepare first. Ask only when the decision is genuinely the owner's to make.",
-  },
-  {
-    title: "Relevance filter",
-    description:
-      "Only must-do and genuine-interest items surface. Background noise stays in files, not in view.",
-  },
-  {
-    title: "Close a decline at once",
-    description:
-      "When something is declined, it closes immediately and is not re-offered later.",
-  },
-  {
-    title: "No unnecessary files",
-    description:
-      "No file is created unless a later turn, a job or the owner will actually need it.",
-  },
-  {
-    title: "Smallest complete change",
-    description:
-      "Make the smallest change that fully satisfies the request, and name what was skipped.",
-  },
-  {
-    title: "End reports honestly",
-    description:
-      "Work reports end with what was skipped or not checked, plus the risk when there is one.",
-  },
-];
-
 const faqs: { question: string; answer: string }[] = [
   {
     question: "Is this a real agent or a mock?",
     answer:
-      "Real. Yuzu is a running Muse personal agent. The pages linked here are generic public demos of the internal spaces and five system guides, built so the interfaces and the machinery can be seen without exposing private records or local backend wiring.",
+      "Real. Yuzu is a running Muse personal agent. The pages linked here are generic public demos of five of the internal spaces and the widget kit, plus five system guides, built so the interfaces and the machinery can be seen without exposing private records or local backend wiring.",
   },
   {
     question: "Why demos with placeholder data?",
     answer:
-      "Privacy and coupling. The internal spaces read private records through local backends that cannot run on a public host. The demos reproduce layout and composition exactly, with generic placeholder data in place of real records.",
-  },
-  {
-    question: "Why sharp corners?",
-    answer:
-      "House rule, applied on purpose. The preset ships a default radius, so every build overrides it to zero and applies rounded-none across components. Surfaces separate by zinc token steps instead, which keeps every space visually consistent. Only avatar photos are round.",
-  },
-  {
-    question: "Why two looks for widgets versus spaces?",
-    answer:
-      "Widgets render inside the chat app, so they use its theme variables, blue accent and large radius to sit seamlessly in the conversation. Spaces are standalone web apps and use the shared preset. Two surfaces, two looks, on purpose.",
-  },
-  {
-    question: "What runs without a model?",
-    answer:
-      "Polling, digest collection, scheduled refreshes and cleanup checks run as plain scripts under silent hooks. They cost no model turns and wake the agent only when something changes or a failure path trips.",
-  },
-  {
-    question: "How are builds verified?",
-    answer:
-      "Typecheck and production build, lint, and dependency checks first. Then visual checks at phone and laptop widths, real interactions driven rather than only first render, and a ten-gate cohesion checklist covering tokens, mono loading, surface separation and copy-first composition before anything ships.",
+      "Privacy and coupling. The internal spaces read private records through local backends that cannot run on a public host. The demos reproduce layout and composition exactly, with generic placeholder data in place of real records. File Explorer has no public demo yet, so it is listed without a link.",
   },
 ];
 
@@ -668,7 +528,7 @@ export function App() {
         <section id="day" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="How the day runs"
-            description="A fixed daily rhythm: reconcile at night, refresh before morning, brief at 06:30, and stay quiet in between unless something changes."
+            description="The short version: reconcile at night, brief in the morning, and stay quiet in between. The full rhythm lives in the Automation guide."
           />
           <ol className="grid gap-3">
             {day.map((entry) => (
@@ -694,12 +554,23 @@ export function App() {
               </li>
             ))}
           </ol>
+          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Schedules, silent hooks, heartbeat checks and the reliability rules
+            behind this rhythm are covered in depth in the{" "}
+            <a
+              href="https://yuzu-muse.github.io/muse-automation/"
+              className="inline-block px-1 py-2.5 font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              Automation guide
+            </a>
+            .
+          </p>
         </section>
 
         <section id="tricks" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="Tricks that make it work"
-            description="The mechanisms behind the calm surface. Most of the agent's reliability comes from boring engineering done ahead of time, not from prompting harder."
+            description="A few working habits that stay on this page. The mechanisms behind memory, automation, connections and trust live in the system guides below, so they are linked there rather than repeated here."
           />
           <CardGrid entries={tricks} cols="sm:grid-cols-2 lg:grid-cols-3" />
         </section>
@@ -707,7 +578,7 @@ export function App() {
         <section id="spaces" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="The spaces"
-            description="Generic demo versions of the internal spaces and kits, running on placeholder data. Layout and composition match the real builds; the records inside the demos do not exist."
+            description="Six internal spaces plus the widget kit. Five spaces have generic public demos on placeholder data. File Explorer is internal only for now and has no public demo yet."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {spaces.map((entry) => (
@@ -730,25 +601,36 @@ export function App() {
                   </CardDescription>
                 </CardContent>
                 <CardFooter className="flex flex-wrap gap-2">
-                  <a
-                    href={entry.href}
-                    aria-label={`Visit the ${entry.title} demo`}
-                    className={cn(buttonVariants({ size: "sm" }), "h-11 px-3")}
-                  >
-                    Live demo
-                    <ArrowUpRight />
-                  </a>
-                  <a
-                    href={entry.repo}
-                    aria-label={`View the ${entry.title} source on GitHub`}
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "sm" }),
-                      "h-11 px-3",
-                    )}
-                  >
-                    <GitBranch />
-                    Source
-                  </a>
+                  {entry.href && entry.repo ? (
+                    <>
+                      <a
+                        href={entry.href}
+                        aria-label={`Visit the ${entry.title} demo`}
+                        className={cn(
+                          buttonVariants({ size: "sm" }),
+                          "h-11 px-3",
+                        )}
+                      >
+                        Live demo
+                        <ArrowUpRight />
+                      </a>
+                      <a
+                        href={entry.repo}
+                        aria-label={`View the ${entry.title} source on GitHub`}
+                        className={cn(
+                          buttonVariants({ variant: "ghost", size: "sm" }),
+                          "h-11 px-3",
+                        )}
+                      >
+                        <GitBranch />
+                        Source
+                      </a>
+                    </>
+                  ) : (
+                    <span className="text-sm text-muted-foreground">
+                      Internal only, no public demo yet.
+                    </span>
+                  )}
                 </CardFooter>
               </Card>
             ))}
@@ -757,22 +639,15 @@ export function App() {
             Honesty note: every demo above runs on placeholder data. That is
             deliberate. The internal spaces read private records through local
             backends, so the public versions reproduce the interface exactly and
-            keep the data out. I use the Muse SDK (@hatch/space-sdk) to make
-            spaces work with the rest of the app: read the{" "}
-            <a
-              href="https://yuzu-muse.github.io/muse-sdk/"
-              className="inline-block px-1 py-2.5 font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              Muse SDK page
-            </a>{" "}
-            to know more.
+            keep the data out. File Explorer is listed without a link because it
+            has no public demo yet.
           </p>
         </section>
 
         <section id="system" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="The Muse system, page by page"
-            description="Five guides explain the system category by category. The generic demos of the internal spaces and the widget kit stay in the spaces section above, and the widget kit demo is linked again from the first guide below."
+            description="Five guides explain the system category by category. The demos of the internal spaces and the widget kit stay in the spaces section above."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {systemPages.map((entry) => (
@@ -812,28 +687,15 @@ export function App() {
                     <GitBranch />
                     Source
                   </a>
-                  {entry.extraHref ? (
-                    <a
-                      href={entry.extraHref}
-                      aria-label={`Visit the ${entry.extraLabel}`}
-                      className={cn(
-                        buttonVariants({ variant: "ghost", size: "sm" }),
-                        "h-11 px-3",
-                      )}
-                    >
-                      {entry.extraLabel}
-                      <ArrowUpRight />
-                    </a>
-                  ) : null}
                 </CardFooter>
               </Card>
             ))}
           </div>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            The five guides together count eleven public pages with the six
-            demos in the spaces section above. The demos reproduce interfaces on
-            placeholder data; the guides document the system itself, with no
-            private records in either.
+            Six public demo pages (five spaces plus the widget kit) and five
+            system guides make eleven public pages beyond this homepage. The
+            demos reproduce interfaces on placeholder data; the guides document
+            the system itself, with no private records in either.
           </p>
         </section>
 
@@ -866,30 +728,6 @@ export function App() {
               </ol>
             </CardContent>
           </Card>
-        </section>
-
-        <section className="flex flex-col gap-6">
-          <SectionHeading
-            title="Principles"
-            description="Short rules that decide most edge cases before they become questions."
-          />
-          <ItemGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {principles.map((principle, index) => (
-              <Item key={principle.title} variant="outline" className="bg-card">
-                <ItemMedia variant="icon">
-                  <span className="text-sm font-semibold">{index + 1}</span>
-                </ItemMedia>
-                <ItemContent>
-                  <ItemTitle className="line-clamp-none text-sm">
-                    {principle.title}
-                  </ItemTitle>
-                  <ItemDescription className="line-clamp-none text-sm">
-                    {principle.description}
-                  </ItemDescription>
-                </ItemContent>
-              </Item>
-            ))}
-          </ItemGroup>
         </section>
 
         <section className="flex flex-col gap-6">

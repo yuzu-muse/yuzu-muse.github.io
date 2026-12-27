@@ -82,19 +82,21 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist/spaces dist/system
-          for slug in memory-demo pi-webui-demo dashboard-demo skills-demo agent-insights-demo file-explorer-demo widget-kit-demo; do
-            echo "== spaces/$slug"
+          for pair in memory-demo:memory pi-webui-demo:pi-webui dashboard-demo:dashboard skills-demo:skills agent-insights-demo:agent-insights file-explorer-demo:file-explorer widget-kit-demo:widget-kit; do
+            slug="${pair%%:*}"; dest="${pair##*:}"
+            echo "== spaces/$dest"
             if [ "$slug" = "pi-webui-demo" ]; then
               (cd "external/$slug" && (bun install --frozen-lockfile || bun install) && bun run build)
             else
               (cd "external/$slug" && bun install --frozen-lockfile && bun run build)
             fi
-            cp -R "external/$slug/dist" "dist/spaces/$slug"
+            cp -R "external/$slug/dist" "dist/spaces/$dest"
           done
-          for slug in muse-sdk muse-memory muse-automation muse-connections muse-trust; do
-            echo "== system/$slug"
+          for pair in muse-sdk:sdk muse-memory:memory muse-automation:automation muse-connections:connections muse-trust:trust; do
+            slug="${pair%%:*}"; dest="${pair##*:}"
+            echo "== system/$dest"
             (cd "external/$slug" && bun install --frozen-lockfile && bun run build)
-            cp -R "external/$slug/dist" "dist/system/$slug"
+            cp -R "external/$slug/dist" "dist/system/$dest"
           done
         continue-on-error: false
 

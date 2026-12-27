@@ -52,7 +52,6 @@ type Entry = {
   icon: LucideIcon;
   title: string;
   description: string;
-  tag?: string;
 };
 
 const navLinks = [
@@ -172,8 +171,7 @@ const spaces: SpaceEntry[] = [
     title: "Memory",
     description:
       "People, groups, following and agents live in one searchable space, split by kind with indexes.",
-    tag: "Space",
-    href: "https://yuzu-muse.github.io/spaces/memory-demo/",
+    href: "https://yuzu-muse.github.io/spaces/memory/",
     repo: "https://github.com/yuzu-muse/memory-demo",
   },
   {
@@ -181,8 +179,7 @@ const spaces: SpaceEntry[] = [
     title: "Pi WebUI",
     description:
       "This is a web front end for a coding agent. It shows sessions, traces, attachments and code blocks from chat primitives.",
-    tag: "Space",
-    href: "https://yuzu-muse.github.io/spaces/pi-webui-demo/",
+    href: "https://yuzu-muse.github.io/spaces/pi-webui/",
     repo: "https://github.com/yuzu-muse/pi-webui-demo",
   },
   {
@@ -190,8 +187,7 @@ const spaces: SpaceEntry[] = [
     title: "Dashboard",
     description:
       "This space shows the brief archive, summary tiles and weather for the day ahead.",
-    tag: "Space",
-    href: "https://yuzu-muse.github.io/spaces/dashboard-demo/",
+    href: "https://yuzu-muse.github.io/spaces/dashboard/",
     repo: "https://github.com/yuzu-muse/dashboard-demo",
   },
   {
@@ -199,8 +195,7 @@ const spaces: SpaceEntry[] = [
     title: "Skills",
     description:
       "This space inventories agent skills. You can search it and check the health of every installed skill.",
-    tag: "Space",
-    href: "https://yuzu-muse.github.io/spaces/skills-demo/",
+    href: "https://yuzu-muse.github.io/spaces/skills/",
     repo: "https://github.com/yuzu-muse/skills-demo",
   },
   {
@@ -208,8 +203,7 @@ const spaces: SpaceEntry[] = [
     title: "Agent Insights",
     description:
       "This space reports usage, tool success and token use across agent runs. It uses aggregates, not raw transcripts.",
-    tag: "Space",
-    href: "https://yuzu-muse.github.io/spaces/agent-insights-demo/",
+    href: "https://yuzu-muse.github.io/spaces/agent-insights/",
     repo: "https://github.com/yuzu-muse/agent-insights-demo",
   },
   {
@@ -217,8 +211,7 @@ const spaces: SpaceEntry[] = [
     title: "File Explorer",
     description:
       "This space browses, searches and edits files on the machine. It has a code-aware editor and wide file previews.",
-    tag: "Space",
-    href: "https://yuzu-muse.github.io/spaces/file-explorer-demo/",
+    href: "https://yuzu-muse.github.io/spaces/file-explorer/",
     repo: "https://github.com/yuzu-muse/file-explorer-demo",
   },
   {
@@ -226,8 +219,7 @@ const spaces: SpaceEntry[] = [
     title: "Widget kit",
     description:
       "These are reusable in-chat cards. Each card takes one data object and needs no one-off markup.",
-    tag: "Kit",
-    href: "https://yuzu-muse.github.io/spaces/widget-kit-demo/",
+    href: "https://yuzu-muse.github.io/spaces/widget-kit/",
     repo: "https://github.com/yuzu-muse/widget-kit-demo",
   },
 ];
@@ -246,7 +238,7 @@ const systemPages: SystemEntry[] = [
     title: "Spaces and widgets",
     description:
       "This guide explains how spaces work with the rest of the app through the Muse SDK. It also explains how the widget kit carries cards into chat.",
-    href: "https://yuzu-muse.github.io/system/muse-sdk/",
+    href: "https://yuzu-muse.github.io/system/sdk/",
     repo: "https://github.com/yuzu-muse/muse-sdk",
   },
   {
@@ -254,7 +246,7 @@ const systemPages: SystemEntry[] = [
     title: "Memory and goals",
     description:
       "This guide explains how memory keeps lasting facts and how profiles split by kind. It also explains how goals track dated progress toward milestones.",
-    href: "https://yuzu-muse.github.io/system/muse-memory/",
+    href: "https://yuzu-muse.github.io/system/memory/",
     repo: "https://github.com/yuzu-muse/muse-memory",
   },
   {
@@ -262,7 +254,7 @@ const systemPages: SystemEntry[] = [
     title: "Automation",
     description:
       "This guide covers schedules, silent hooks, heartbeat checks and proactivity. These tools work between conversations.",
-    href: "https://yuzu-muse.github.io/system/muse-automation/",
+    href: "https://yuzu-muse.github.io/system/automation/",
     repo: "https://github.com/yuzu-muse/muse-automation",
   },
   {
@@ -270,7 +262,7 @@ const systemPages: SystemEntry[] = [
     title: "Connections",
     description:
       "This guide covers connectors, skills, the browser, Muse Network, paired devices, voice and media. It explains how each one connects.",
-    href: "https://yuzu-muse.github.io/system/muse-connections/",
+    href: "https://yuzu-muse.github.io/system/connections/",
     repo: "https://github.com/yuzu-muse/muse-connections",
   },
   {
@@ -278,7 +270,7 @@ const systemPages: SystemEntry[] = [
     title: "Trust and safety",
     description:
       "This guide covers the Secure Vault, approvals, discretion and payments. It states what never leaves this machine.",
-    href: "https://yuzu-muse.github.io/system/muse-trust/",
+    href: "https://yuzu-muse.github.io/system/trust/",
     repo: "https://github.com/yuzu-muse/muse-trust",
   },
 ];
@@ -558,7 +550,7 @@ export function App() {
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
             The{" "}
             <a
-              href="https://yuzu-muse.github.io/system/muse-automation/"
+              href="https://yuzu-muse.github.io/system/automation/"
               className="inline-block px-1 py-2.5 font-medium text-foreground underline-offset-4 hover:underline"
             >
               Automation guide
@@ -589,12 +581,7 @@ export function App() {
                     className="size-5 text-muted-foreground"
                     aria-hidden="true"
                   />
-                  <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-                    {entry.title}
-                    {entry.tag ? (
-                      <Badge variant="secondary">{entry.tag}</Badge>
-                    ) : null}
-                  </CardTitle>
+                  <CardTitle className="text-base">{entry.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-1">
                   <CardDescription className="text-sm leading-relaxed">

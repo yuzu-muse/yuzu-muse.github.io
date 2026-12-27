@@ -24,6 +24,80 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: bun run build
+
+      # Demos and system guides live in their own source repositories.
+      # This site assembles their production builds under /spaces/<name>/
+      # and /system/<name>/. Each source sets its Vite base to that path.
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/memory-demo
+          path: external/memory-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/pi-webui-demo
+          path: external/pi-webui-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/dashboard-demo
+          path: external/dashboard-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/skills-demo
+          path: external/skills-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/agent-insights-demo
+          path: external/agent-insights-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/file-explorer-demo
+          path: external/file-explorer-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/widget-kit-demo
+          path: external/widget-kit-demo
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/muse-sdk
+          path: external/muse-sdk
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/muse-memory
+          path: external/muse-memory
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/muse-automation
+          path: external/muse-automation
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/muse-connections
+          path: external/muse-connections
+      - uses: actions/checkout@v4
+        with:
+          repository: yuzu-muse/muse-trust
+          path: external/muse-trust
+
+      - name: Assemble demos and guides
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/spaces dist/system
+          for slug in memory-demo pi-webui-demo dashboard-demo skills-demo agent-insights-demo file-explorer-demo widget-kit-demo; do
+            echo "== spaces/$slug"
+            if [ "$slug" = "pi-webui-demo" ]; then
+              (cd "external/$slug" && (bun install --frozen-lockfile || bun install) && bun run build)
+            else
+              (cd "external/$slug" && bun install --frozen-lockfile && bun run build)
+            fi
+            cp -R "external/$slug/dist" "dist/spaces/$slug"
+          done
+          for slug in muse-sdk muse-memory muse-automation muse-connections muse-trust; do
+            echo "== system/$slug"
+            (cd "external/$slug" && bun install --frozen-lockfile && bun run build)
+            cp -R "external/$slug/dist" "dist/system/$slug"
+          done
+        continue-on-error: false
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

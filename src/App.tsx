@@ -67,7 +67,7 @@ const navLinks = [
 
 const stats = [
   { value: "6", label: "internal spaces" },
-  { value: "11", label: "public demos and system pages" },
+  { value: "12", label: "public demos and system pages" },
   { value: "87", label: "skills inventoried" },
   { value: "06:30", label: "morning brief, every day" },
   { value: "04:00", label: "nightly reconciliation" },
@@ -173,7 +173,7 @@ const spaces: SpaceEntry[] = [
     description:
       "People, groups, following and agents live in one searchable space, split by kind with indexes.",
     tag: "Space",
-    href: "https://yuzu-muse.github.io/memory-demo/",
+    href: "https://yuzu-muse.github.io/spaces/memory-demo/",
     repo: "https://github.com/yuzu-muse/memory-demo",
   },
   {
@@ -182,7 +182,7 @@ const spaces: SpaceEntry[] = [
     description:
       "This is a web front end for a coding agent. It shows sessions, traces, attachments and code blocks from chat primitives.",
     tag: "Space",
-    href: "https://yuzu-muse.github.io/pi-webui-demo/",
+    href: "https://yuzu-muse.github.io/spaces/pi-webui-demo/",
     repo: "https://github.com/yuzu-muse/pi-webui-demo",
   },
   {
@@ -191,7 +191,7 @@ const spaces: SpaceEntry[] = [
     description:
       "This space shows the brief archive, summary tiles and weather for the day ahead.",
     tag: "Space",
-    href: "https://yuzu-muse.github.io/dashboard-demo/",
+    href: "https://yuzu-muse.github.io/spaces/dashboard-demo/",
     repo: "https://github.com/yuzu-muse/dashboard-demo",
   },
   {
@@ -200,7 +200,7 @@ const spaces: SpaceEntry[] = [
     description:
       "This space inventories agent skills. You can search it and check the health of every installed skill.",
     tag: "Space",
-    href: "https://yuzu-muse.github.io/skills-demo/",
+    href: "https://yuzu-muse.github.io/spaces/skills-demo/",
     repo: "https://github.com/yuzu-muse/skills-demo",
   },
   {
@@ -209,7 +209,7 @@ const spaces: SpaceEntry[] = [
     description:
       "This space reports usage, tool success and token use across agent runs. It uses aggregates, not raw transcripts.",
     tag: "Space",
-    href: "https://yuzu-muse.github.io/agent-insights-demo/",
+    href: "https://yuzu-muse.github.io/spaces/agent-insights-demo/",
     repo: "https://github.com/yuzu-muse/agent-insights-demo",
   },
   {
@@ -218,6 +218,8 @@ const spaces: SpaceEntry[] = [
     description:
       "This space browses, searches and edits files on the machine. It has a code-aware editor and wide file previews.",
     tag: "Space",
+    href: "https://yuzu-muse.github.io/spaces/file-explorer-demo/",
+    repo: "https://github.com/yuzu-muse/file-explorer-demo",
   },
   {
     icon: LayoutGrid,
@@ -225,7 +227,7 @@ const spaces: SpaceEntry[] = [
     description:
       "These are reusable in-chat cards. Each card takes one data object and needs no one-off markup.",
     tag: "Kit",
-    href: "https://yuzu-muse.github.io/widget-kit-demo/",
+    href: "https://yuzu-muse.github.io/spaces/widget-kit-demo/",
     repo: "https://github.com/yuzu-muse/widget-kit-demo",
   },
 ];
@@ -244,7 +246,7 @@ const systemPages: SystemEntry[] = [
     title: "Spaces and widgets",
     description:
       "This guide explains how spaces work with the rest of the app through the Muse SDK. It also explains how the widget kit carries cards into chat.",
-    href: "https://yuzu-muse.github.io/muse-sdk/",
+    href: "https://yuzu-muse.github.io/system/muse-sdk/",
     repo: "https://github.com/yuzu-muse/muse-sdk",
   },
   {
@@ -252,7 +254,7 @@ const systemPages: SystemEntry[] = [
     title: "Memory and goals",
     description:
       "This guide explains how memory keeps lasting facts and how profiles split by kind. It also explains how goals track dated progress toward milestones.",
-    href: "https://yuzu-muse.github.io/muse-memory/",
+    href: "https://yuzu-muse.github.io/system/muse-memory/",
     repo: "https://github.com/yuzu-muse/muse-memory",
   },
   {
@@ -260,7 +262,7 @@ const systemPages: SystemEntry[] = [
     title: "Automation",
     description:
       "This guide covers schedules, silent hooks, heartbeat checks and proactivity. These tools work between conversations.",
-    href: "https://yuzu-muse.github.io/muse-automation/",
+    href: "https://yuzu-muse.github.io/system/muse-automation/",
     repo: "https://github.com/yuzu-muse/muse-automation",
   },
   {
@@ -268,7 +270,7 @@ const systemPages: SystemEntry[] = [
     title: "Connections",
     description:
       "This guide covers connectors, skills, the browser, Muse Network, paired devices, voice and media. It explains how each one connects.",
-    href: "https://yuzu-muse.github.io/muse-connections/",
+    href: "https://yuzu-muse.github.io/system/muse-connections/",
     repo: "https://github.com/yuzu-muse/muse-connections",
   },
   {
@@ -276,7 +278,7 @@ const systemPages: SystemEntry[] = [
     title: "Trust and safety",
     description:
       "This guide covers the Secure Vault, approvals, discretion and payments. It states what never leaves this machine.",
-    href: "https://yuzu-muse.github.io/muse-trust/",
+    href: "https://yuzu-muse.github.io/system/muse-trust/",
     repo: "https://github.com/yuzu-muse/muse-trust",
   },
 ];
@@ -337,12 +339,12 @@ const faqs: { question: string; answer: string }[] = [
   {
     question: "Is this a real agent or a mock?",
     answer:
-      "Yuzu is a real, running Muse personal agent. This site links public demos of five internal spaces and the widget kit. It also links five system guides. The demos use placeholder data, so they expose no private records or local backend wiring.",
+      "Yuzu is a real, running Muse personal agent. This site links public demos of six internal spaces and the widget kit. It also links five system guides. The demos use placeholder data, so they expose no private records or local backend wiring.",
   },
   {
     question: "Why demos with placeholder data?",
     answer:
-      "Private records stay private. The internal spaces read private records through local backends. Those backends cannot run on a public host. The demos copy the layout and composition, with placeholder data instead of real records. File Explorer has no public demo yet, so I list it without a link.",
+      "Private records stay private. The internal spaces read private records through local backends. Those backends cannot run on a public host. The demos copy the layout and composition, with placeholder data instead of real records.",
   },
 ];
 
@@ -556,7 +558,7 @@ export function App() {
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
             The{" "}
             <a
-              href="https://yuzu-muse.github.io/muse-automation/"
+              href="https://yuzu-muse.github.io/system/muse-automation/"
               className="inline-block px-1 py-2.5 font-medium text-foreground underline-offset-4 hover:underline"
             >
               Automation guide
@@ -577,7 +579,7 @@ export function App() {
         <section id="spaces" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="The spaces"
-            description="There are six internal spaces and the widget kit. Five spaces have public demos with placeholder data. File Explorer has no public demo yet."
+            description="There are six internal spaces and the widget kit. Every space has a public demo with placeholder data."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {spaces.map((entry) => (
@@ -625,11 +627,7 @@ export function App() {
                         Source
                       </a>
                     </>
-                  ) : (
-                    <span className="text-sm text-muted-foreground">
-                      Internal only, no public demo yet.
-                    </span>
-                  )}
+                  ) : null}
                 </CardFooter>
               </Card>
             ))}
@@ -689,7 +687,7 @@ export function App() {
             ))}
           </div>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Six demos and five guides make eleven public pages beyond this
+            Seven demos and five guides make twelve public pages beyond this
             homepage. Neither contains private records.
           </p>
         </section>

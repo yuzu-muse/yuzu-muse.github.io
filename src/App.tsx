@@ -571,7 +571,7 @@ export function App() {
         <section id="spaces" className="flex scroll-mt-24 flex-col gap-6">
           <SectionHeading
             title="The spaces"
-            description="There are six internal spaces and the widget kit. Every space has a public demo with placeholder data."
+            description="Six internal spaces plus the widget kit make seven demos. Every demo uses placeholder data."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {spaces.map((entry) => (
@@ -674,8 +674,9 @@ export function App() {
             ))}
           </div>
           <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Seven demos and five guides make twelve public pages beyond this
-            homepage. Neither contains private records.
+            Six space demos plus the widget kit make seven demos. With five
+            guides, that is twelve public pages beyond this homepage. None
+            contains private records.
           </p>
         </section>
 
